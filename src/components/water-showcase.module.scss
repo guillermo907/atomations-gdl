@@ -1,0 +1,91 @@
+.section {
+  padding: 0 0 5rem;
+}
+
+.inner {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100% - 3rem, 76rem);
+  margin: 0 auto;
+}
+
+.copy {
+  h2 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  p:last-child {
+    margin: 1rem 0 0;
+    max-width: 46rem;
+    color: var(--color-muted);
+    line-height: 1.8;
+  }
+}
+
+.eyebrow {
+  color: var(--color-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.canvasFrame {
+  position: relative;
+  overflow: hidden;
+  min-height: 28rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 28rem;
+}
+
+.overlayCard {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+  max-width: 25rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.4rem;
+  background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  backdrop-filter: blur(16px);
+
+  span {
+    color: var(--color-secondary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  strong {
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-muted);
+    line-height: 1.6;
+  }
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: 0.76fr 1.24fr;
+    align-items: center;
+  }
+}

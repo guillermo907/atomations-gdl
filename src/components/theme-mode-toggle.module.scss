@@ -1,0 +1,25 @@
+.toggle {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+
+  button {
+    min-width: 5.2rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    padding: 0.65rem 0.95rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+}
+
+.active {
+  background: var(--color-secondary) !important;
+  color: var(--button-primary-text) !important;
+}

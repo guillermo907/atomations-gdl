@@ -1,0 +1,31 @@
+{
+  "brandName": "Auto GDL",
+  "headline": "Automatizaciones elegantes para equipos que quieren crecer sin cargar más fricción.",
+  "subheadline": "Diseñamos sistemas de ventas y operaciones para que tu negocio responda más rápido, mida mejor y dependa menos del trabajo manual.",
+  "defaultMode": "dark",
+  "backgroundAsset": {
+    "originalUrl": "/uploads/hero-1777257066181.webp",
+    "blurredUrl": "/uploads/hero-1777257066181-blur.webp",
+    "updatedAt": "2026-04-27T02:31:06.751Z"
+  },
+  "themes": {
+    "dark": {
+      "primary": "#dac600",
+      "secondary": "#aed35c",
+      "accent": "#b9cf01",
+      "background": "#2f5906",
+      "surface": "#508a0c",
+      "text": "#dfe9d7",
+      "muted": "#95ad7f"
+    },
+    "light": {
+      "primary": "#9d8f00",
+      "secondary": "#f7f9f1",
+      "accent": "#859501",
+      "background": "#f2f6ef",
+      "surface": "#e7efe2",
+      "text": "#407901",
+      "muted": "#95b573"
+    }
+  }
+}

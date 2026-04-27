@@ -1,0 +1,406 @@
+.wrapper {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.controls {
+  display: grid;
+  gap: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.75rem;
+  background: var(--panel-background-soft);
+  padding: 1.5rem;
+}
+
+.field,
+.paletteField {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.label {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.18);
+  padding: 0.95rem 1rem;
+  color: var(--color-text);
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.uploadHint {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.currentImage {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.currentImagePreview {
+  aspect-ratio: 16 / 8;
+  background-position: center;
+  background-size: cover;
+}
+
+.currentImageMeta {
+  padding: 0.85rem 1rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.pendingUpload {
+  display: grid;
+  gap: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1rem;
+}
+
+.pendingUploadHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  strong {
+    color: var(--color-text);
+    font-size: 0.95rem;
+  }
+
+  span {
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+}
+
+.pendingUploadBar {
+  position: relative;
+  overflow: hidden;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--upload-progress, 0%);
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent));
+    transition: width 180ms ease;
+  }
+}
+
+.pendingUploadMeta {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.modeTabs {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.modeButton {
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0.7rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.modeButtonActive {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+}
+
+.paletteGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.swatchControl {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.18);
+  padding: 0.75rem 0.9rem;
+}
+
+.swatch {
+  width: 2.8rem;
+  height: 2.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.swatchValue {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.preview {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2rem;
+}
+
+.previewSurface {
+  min-height: 100%;
+  padding: 1.25rem;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--hero-overlay-start) 92%, transparent), color-mix(in srgb, var(--hero-overlay-end) 92%, transparent)),
+    var(--preview-blur, none) center / cover no-repeat,
+    radial-gradient(circle at top left, rgba(115, 240, 255, 0.22), transparent 28%),
+    var(--color-background);
+}
+
+.previewBanner {
+  position: relative;
+  overflow: hidden;
+  min-height: 36rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.7rem;
+  padding: 1rem;
+  background:
+    linear-gradient(180deg, var(--hero-overlay-start), var(--hero-overlay-end)),
+    var(--preview-blur, none) center / cover no-repeat,
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 28%),
+    radial-gradient(circle at 80% 12%, color-mix(in srgb, var(--color-secondary) 18%, transparent), transparent 24%),
+    var(--color-background);
+}
+
+.previewNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.previewBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.previewBrandDot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 22px var(--color-primary);
+}
+
+.previewNavLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  color: var(--color-muted);
+  font-size: 0.74rem;
+
+  span {
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    background: var(--panel-background-soft);
+  }
+}
+
+.previewHeroGrid {
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+  margin-top: 2.4rem;
+}
+
+.previewHeroCopy {
+  max-width: 32rem;
+}
+
+.previewAside {
+  display: grid;
+}
+
+.previewMiniCard {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.35rem;
+  background: color-mix(in srgb, var(--panel-background-strong) 92%, transparent);
+  padding: 1rem;
+  backdrop-filter: blur(12px);
+
+  strong {
+    display: block;
+    color: var(--color-text);
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0.55rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+}
+
+.previewMiniLine {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+}
+
+.previewEyebrow {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.previewTitle {
+  margin: 0.6rem 0 0;
+  color: var(--color-text);
+  font-size: 1.8rem;
+}
+
+.previewDots {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.previewHeadline {
+  margin: 1rem 0 0;
+  color: var(--color-text);
+  max-width: 14ch;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.previewCopy {
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  max-width: 30rem;
+  line-height: 1.7;
+}
+
+.previewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.previewPrimary,
+.previewSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.previewPrimary {
+  background: var(--color-secondary);
+  color: var(--button-primary-text);
+}
+
+.previewSecondary {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-text);
+}
+
+.previewMetrics {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  div {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--panel-background-strong) 90%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  strong {
+    color: var(--color-text);
+    font-size: 1.2rem;
+  }
+
+  span {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+}
+
+@media (min-width: 1000px) {
+  .wrapper {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+
+  .paletteGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .previewHeroGrid {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
+
+  .previewMetrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

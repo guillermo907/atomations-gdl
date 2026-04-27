@@ -1,0 +1,484 @@
+.page {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--hero-overlay-start), var(--hero-overlay-end)),
+    var(--site-background-blur-image) center / cover no-repeat,
+    radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 28%),
+    radial-gradient(circle at 80% 12%, color-mix(in srgb, var(--color-secondary) 18%, transparent), transparent 24%),
+    var(--color-background);
+  filter: saturate(1.06);
+  transform: scale(1.06);
+}
+
+.heroInner,
+.sectionInner {
+  width: min(100% - 3rem, 76rem);
+  margin: 0 auto;
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 2rem 0 2.5rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navCluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.brandDot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 40px var(--color-primary);
+}
+
+.navLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+
+  a {
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    color: var(--color-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+}
+
+.casesLink {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 52%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  color: var(--color-text) !important;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-background) 26%, transparent);
+}
+
+.adminLink {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--panel-background-soft);
+  color: var(--color-text) !important;
+}
+
+.heroGrid {
+  display: grid;
+  flex: 1;
+  align-items: end;
+  gap: 2.5rem;
+  padding: 4rem 0 3rem;
+}
+
+.heroGrid > * {
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--color-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 1.5rem 0 0;
+  max-width: 15ch;
+  font-size: clamp(3.4rem, 8vw, 7.3rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+  text-shadow: 0 8px 30px color-mix(in srgb, var(--color-background) 50%, transparent);
+}
+
+.subheadline {
+  margin: 1.5rem 0 0;
+  max-width: 42rem;
+  color: var(--color-muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.75;
+  text-shadow: 0 4px 18px color-mix(in srgb, var(--color-background) 38%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.primaryButton,
+.secondaryButton,
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  border-radius: 999px;
+  padding: 0 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primaryButton,
+.submitButton {
+  border: none;
+  background: var(--color-secondary);
+  color: var(--button-primary-text);
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.secondaryButton {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--panel-background-soft);
+  color: var(--color-text);
+}
+
+.casesButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 58%, transparent);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-primary) 26%, transparent),
+      color-mix(in srgb, var(--color-primary) 16%, transparent)
+    );
+  padding: 0 1.4rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--color-background) 26%, transparent),
+    0 14px 30px color-mix(in srgb, var(--color-primary) 20%, transparent);
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-background) 22%, transparent),
+      0 16px 34px color-mix(in srgb, var(--color-primary) 26%, transparent);
+  }
+}
+
+.featureColumn {
+  display: grid;
+  gap: 1rem;
+}
+
+.featureCard,
+.metric,
+.serviceCard,
+.processCard,
+.contactCopy,
+.contactForm {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: color-mix(in srgb, var(--panel-background-strong) 92%, transparent);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+}
+
+.featureCard {
+  border-radius: 1.75rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(18px);
+
+  h2 {
+    margin: 0;
+    font-size: 1.65rem;
+  }
+
+  p {
+    margin: 0.85rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+}
+
+.featureLine {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 2rem;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+}
+
+.metrics {
+  display: grid;
+  gap: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+}
+
+.metric {
+  border-radius: 1.35rem;
+  padding: 1.2rem;
+  color: var(--color-muted);
+  backdrop-filter: blur(12px);
+
+  strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--color-text);
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.servicesGrid,
+.contactGrid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.sectionIntro {
+  h2 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2.2rem, 4vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+}
+
+.serviceCards {
+  display: grid;
+  gap: 1rem;
+}
+
+.serviceCard {
+  border-radius: 1.75rem;
+  padding: 1.5rem;
+
+  span {
+    display: inline-flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-secondary);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 2.2rem 0 0;
+    font-size: 1.7rem;
+  }
+
+  p {
+    margin: 0.9rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.75;
+  }
+}
+
+.processSection {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--hero-overlay-start) 70%, transparent), color-mix(in srgb, var(--hero-overlay-end) 70%, transparent)),
+    var(--site-background-blur-image) center / cover fixed no-repeat,
+    color-mix(in srgb, var(--color-background) 85%, transparent);
+}
+
+.processGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.processCard {
+  border-radius: 1.75rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+
+  span {
+    color: var(--color-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  h2 {
+    margin: 1.8rem 0 0;
+    font-size: 2rem;
+  }
+
+  p {
+    margin: 0.9rem 0 0;
+    color: var(--color-muted);
+    line-height: 1.7;
+  }
+}
+
+.contactCopy,
+.contactForm {
+  border-radius: 2rem;
+  padding: 2rem;
+}
+
+.contactCopy {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04)),
+    var(--site-background-blur-image) center / cover no-repeat,
+    color-mix(in srgb, var(--color-surface) 88%, transparent);
+
+  h2 {
+    margin: 0.9rem 0 0;
+    font-size: clamp(2.2rem, 4vw, 3.7rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    margin: 1rem 0 0;
+    max-width: 40rem;
+    color: var(--color-muted);
+    line-height: 1.8;
+  }
+}
+
+.contactForm {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    background: rgba(0, 0, 0, 0.18);
+    padding: 0.95rem 1rem;
+    color: var(--color-text);
+  }
+
+  textarea {
+    min-height: 8rem;
+    resize: vertical;
+  }
+}
+
+@media (min-width: 900px) {
+  .heroGrid,
+  .servicesGrid,
+  .contactGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .serviceCards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .processGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+:global(html[data-theme="light"]) {
+  .heroOverlay {
+    filter: saturate(1.02);
+  }
+
+  .eyebrow {
+    color: color-mix(in srgb, var(--color-secondary) 52%, var(--color-text) 48%);
+  }
+
+  .subheadline {
+    color: color-mix(in srgb, var(--color-text) 68%, var(--color-muted) 32%);
+  }
+
+  .adminLink,
+  .secondaryButton {
+    border-color: color-mix(in srgb, var(--color-text) 18%, transparent);
+  }
+}
+
+@media (max-width: 640px) {
+  .heroInner,
+  .sectionInner {
+    width: min(100% - 1.5rem, 76rem);
+  }
+
+  .headline {
+    max-width: 100%;
+    font-size: clamp(2rem, 11vw, 3rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    text-wrap: balance;
+  }
+
+  .subheadline {
+    max-width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    text-wrap: pretty;
+  }
+}
